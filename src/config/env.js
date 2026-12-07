@@ -24,7 +24,7 @@ const env = {
     keyType: process.env.PIX_KEY_TYPE || 'EMAIL',
     merchantName: process.env.PIX_MERCHANT_NAME || 'UMES BETIM',
     merchantCity: process.env.PIX_MERCHANT_CITY || 'BETIM',
-    amount: process.env.PIX_AMOUNT || '30.00',
+    amount: process.env.PIX_AMOUNT || '40.00',
   },
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
 };

@@ -21,10 +21,18 @@ const field = (id, value) => {
   return `${id}${len}${value}`;
 };
 
-const buildPixPayload = () => {
-  const { key, merchantName, merchantCity, amount } = env.pix;
+const normalizePixKey = (key, keyType) => {
+  const type = String(keyType || '').toUpperCase();
+  if (type === 'CNPJ' || type === 'CPF' || type === 'PHONE') {
+    return String(key).replace(/\D/g, '');
+  }
+  return String(key).trim();
+};
 
-  const pixKey = field('01', key);
+const buildPixPayload = () => {
+  const { key, keyType, merchantName, merchantCity, amount } = env.pix;
+
+  const pixKey = field('01', normalizePixKey(key, keyType));
   const merchantAccountInfo = field('26', field('00', 'BR.GOV.BCB.PIX') + pixKey);
 
   const formattedAmount = parseFloat(amount).toFixed(2);

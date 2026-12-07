@@ -14,6 +14,20 @@ const create = async (req, res) => {
   }
 };
 
+const formatPixKeyForDisplay = (key, keyType) => {
+  const type = String(keyType || '').toUpperCase();
+  const digits = String(key).replace(/\D/g, '');
+
+  if (type === 'CNPJ' && digits.length === 14) {
+    return digits.replace(
+      /^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,
+      '$1.$2.$3/$4-$5'
+    );
+  }
+
+  return key;
+};
+
 const getPixInfo = async (_req, res) => {
   try {
     const payload = pixService.buildPixPayload();
@@ -24,7 +38,7 @@ const getPixInfo = async (_req, res) => {
       qrCode: qrCodeDataUrl,
       amount: env.pix.amount,
       merchantName: env.pix.merchantName,
-      pixKey: env.pix.key,
+      pixKey: formatPixKeyForDisplay(env.pix.key, env.pix.keyType),
       pixKeyType: env.pix.keyType,
     });
   } catch (err) {

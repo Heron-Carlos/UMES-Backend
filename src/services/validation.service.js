@@ -34,10 +34,14 @@ const listValidations = async ({ page = 1, limit = 20 }) => {
     .range(offset, offset + limit - 1);
 
   if (error) {
+    // Tabela ainda não criada no Supabase: evita quebrar o painel admin
+    if (error.message && error.message.includes("card_validations")) {
+      return { validations: [], total: 0, page, limit };
+    }
     throw new Error(error.message);
   }
 
-  return { validations: data, total: count, page, limit };
+  return { validations: data || [], total: count || 0, page, limit };
 };
 
 module.exports = { findActiveByCpf, logValidation, listValidations };
